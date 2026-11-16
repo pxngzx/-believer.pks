@@ -14,15 +14,29 @@ a, button, .cursor-pointer {
 }
 
 body {
-    background-color: #fff0f5;
+    background-color: #fce7f3;
     background-image: 
-        linear-gradient(rgba(244, 114, 182, 0.12) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(244, 114, 182, 0.12) 1px, transparent 1px);
-    background-size: 24px 24px;
+        linear-gradient(rgba(244, 114, 182, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 114, 182, 0.15) 1px, transparent 1px),
+        linear-gradient(45deg, #EB9ab2 0%, #efcfe3 27%, #ecf2d8 64%, #b3dee2 100%);
+    background-size: 24px 24px, 24px 24px, 200% 200%;
+    animation: gradient-animation 5s ease infinite;
     color: #4a5568;
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
+}
+
+@keyframes gradient-animation {
+    0% {
+        background-position: 0 0, 0 0, 0% 50%;
+    }
+    50% {
+        background-position: 0 0, 0 0, 100% 50%;
+    }
+    100% {
+        background-position: 0 0, 0 0, 0% 50%;
+    }
 }
 
 @keyframes falling {

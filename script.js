@@ -15,8 +15,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
-// ชุดอิโมจิร่วงสไตล์ Whimsical (✨ 💗 🍰 🍭 🌸 💫 🧁)
-const particleItems = ["✨", "💗", "🍰", "🍭", "🌸", "💫", "🧁"];
+const particleItems = ["🍭", "🍰", "💗", "✨", "🍡"];
 let particleInterval = null;
 
 function createFallingParticles() {
