@@ -15,13 +15,13 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
-const particleItems = ["🍭", "🍰", "💗", "✨", "🍡"];
+const particleItems = ["✨", "🥨", "🧸", "🍪"];
 let particleInterval = null;
 
 function createFallingParticles() {
     const container = document.getElementById("falling-container");
     if (!container) return;
-    
+
     const isEffectDisabled = localStorage.getItem("disableParticles") === "true";
     if (isEffectDisabled) {
         updateParticleButtonUI(false);
@@ -29,36 +29,38 @@ function createFallingParticles() {
     }
 
     updateParticleButtonUI(true);
-    
+
     if (!particleInterval) {
+        const spawnDelay = window.innerWidth < 768 ? 950 : 550;
         particleInterval = setInterval(() => {
             if (localStorage.getItem("disableParticles") === "true") return;
-            
+
+            const isMobile = window.innerWidth < 768;
             const item = document.createElement("div");
             item.className = "falling-item";
             item.innerText = particleItems[Math.floor(Math.random() * particleItems.length)];
-            
-            const left = Math.random() * 100;
-            const duration = 6 + Math.random() * 6;
-            const size = 16 + Math.random() * 16;
-            
+
+            const left = Math.random() * 94;
+            const duration = isMobile ? 7 + Math.random() * 5 : 6 + Math.random() * 6;
+            const size = isMobile ? 14 + Math.random() * 10 : 16 + Math.random() * 16;
+
             item.style.left = `${left}%`;
             item.style.animationDuration = `${duration}s`;
             item.style.fontSize = `${size}px`;
-            
+
             container.appendChild(item);
 
             setTimeout(() => {
                 item.remove();
             }, duration * 1000);
-        }, 500);
+        }, spawnDelay);
     }
 }
 
 function toggleFallingParticles() {
     const container = document.getElementById("falling-container");
     const isDisabled = localStorage.getItem("disableParticles") === "true";
-    
+
     if (isDisabled) {
         localStorage.setItem("disableParticles", "false");
         updateParticleButtonUI(true);
@@ -74,17 +76,17 @@ function updateParticleButtonUI(isActive) {
     const icon = document.getElementById("particle-icon");
     const text = document.getElementById("particle-text");
     const btn = document.getElementById("toggle-particles-btn");
-    
+
     if (!icon || !text || !btn) return;
-    
+
     if (isActive) {
         icon.innerText = "✨";
         text.innerText = "ปิดเอฟเฟกต์";
-        btn.className = "px-3.5 py-2 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-600 font-bold text-xs shadow-sm transition flex items-center gap-1 hover-bounce";
+        btn.className = "min-h-[38px] px-3 sm:px-3.5 py-2 rounded-full bg-[#f5ebe0] hover:bg-[#e6ccb2] text-[#7f5539] font-bold text-xs shadow-sm transition flex items-center gap-1 hover-bounce shrink-0";
     } else {
         icon.innerText = "💤";
         text.innerText = "เปิดเอฟเฟกต์";
-        btn.className = "px-3.5 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 font-bold text-xs shadow-sm transition flex items-center gap-1 hover-bounce";
+        btn.className = "min-h-[38px] px-3 sm:px-3.5 py-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xs shadow-sm transition flex items-center gap-1 hover-bounce shrink-0";
     }
 }
 
@@ -123,31 +125,32 @@ function renderPublicMembers(members) {
     if (!container) return;
     container.innerHTML = "";
     if (members.length === 0) {
-        container.innerHTML = "<p class='text-center text-xs text-gray-400 py-4'>🌸 ยังไม่มีข้อมูลสมาชิกในระบบ</p>";
+        container.innerHTML = "<p class='text-center text-xs sm:text-sm text-[#8e6e58] py-4'>🧸 ยังไม่มีข้อมูลสมาชิกในระบบ</p>";
         return;
     }
     const categories = [...new Set(members.map(m => m.category))];
     categories.forEach(cat => {
         const catBox = document.createElement("div");
-        catBox.className = "bg-pink-50/60 p-5 rounded-3xl border border-pink-100 space-y-3";
+        catBox.className = "bg-[#faf3eb]/90 p-4 sm:p-5 rounded-3xl border border-[#e6ccb2] space-y-3";
         const title = document.createElement("h3");
-        title.className = "text-base font-bold text-pink-600 pb-2 border-b border-pink-200 flex items-center justify-between";
-        title.innerHTML = `<span>🌸 ${cat}</span> <span class="text-xs bg-white text-pink-500 px-2.5 py-0.5 rounded-full font-bold border border-pink-200">${members.filter(m => m.category === cat).length} คน</span>`;
+        title.className = "text-sm sm:text-base font-bold text-[#7f5539] pb-2 border-b border-[#e0bfa2] flex items-center justify-between gap-2";
+        title.innerHTML = `<span>🥨 ${cat}</span> <span class="text-xs bg-white text-[#7f5539] px-2.5 py-0.5 rounded-full font-bold border border-[#e0bfa2] shrink-0">${members.filter(m => m.category === cat).length} คน</span>`;
+
         const grid = document.createElement("div");
-        grid.className = "grid grid-cols-1 md:grid-cols-3 gap-3";
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3";
 
         members.filter(m => m.category === cat).forEach(m => {
             const card = document.createElement("div");
-            card.className = "bg-white p-3.5 rounded-2xl shadow-sm border border-pink-100 flex items-center gap-3 hover-bounce cursor-pointer";
+            card.className = "bg-white p-3.5 rounded-2xl shadow-sm border border-[#e6ccb2] flex items-center gap-3 hover-bounce cursor-pointer min-h-[68px]";
             card.onclick = () => showMemberDetail(m);
-            const imgHTML = m.photo 
-                ? `<img src="${m.photo}" class="w-12 h-12 object-cover border-2 border-pink-300 shadow-sm flex-shrink-0 blob-avatar">`
-                : `<div class="w-12 h-12 bg-pink-100 text-pink-500 font-bold flex items-center justify-center text-xl flex-shrink-0 border border-pink-200 blob-avatar">🌸</div>`;
+            const imgHTML = m.photo
+                ? `<img src="${m.photo}" alt="${m.name}" class="w-12 h-12 object-cover border-2 border-[#c89f7c] shadow-sm shrink-0 blob-avatar">`
+                : `<div class="w-12 h-12 bg-[#f5ebe0] text-[#7f5539] font-bold flex items-center justify-center text-xl shrink-0 border border-[#e0bfa2] blob-avatar">🧸</div>`;
             card.innerHTML = `
                 ${imgHTML}
-                <div class="overflow-hidden">
-                    <h4 class="font-bold text-gray-800 text-xs md:text-sm truncate">${m.name} ${m.nickname ? `(${m.nickname})` : ''}</h4>
-                    <p class="text-[11px] text-pink-500 font-bold mt-0.5 truncate">⭐ ${m.role}</p>
+                <div class="min-w-0 flex-1">
+                    <h4 class="font-bold text-[#4a3525] text-xs sm:text-sm truncate">${m.name} ${m.nickname ? `(${m.nickname})` : ''}</h4>
+                    <p class="text-xs text-[#8e6e58] font-semibold mt-0.5 truncate">🍪 ${m.role}</p>
                 </div>
             `;
             grid.appendChild(card);
@@ -162,13 +165,13 @@ function showMemberDetail(m) {
     document.getElementById("detail-name").innerText = m.name;
     document.getElementById("detail-nickname").innerText = m.nickname ? `ชื่อเล่น: ${m.nickname}` : '';
     document.getElementById("detail-category").innerText = m.category;
-    document.getElementById("detail-role").innerText = `⭐ ตำแหน่ง: ${m.role}`;
+    document.getElementById("detail-role").innerText = `🍪 ตำแหน่ง: ${m.role}`;
     document.getElementById("detail-quote").innerText = m.quote ? `"${m.quote}"` : '"ไม่มีคำคมระบุไว้"';
     const imgBox = document.getElementById("detail-img-box");
     if (m.photo) {
-        imgBox.innerHTML = `<img src="${m.photo}" class="w-full h-full object-cover">`;
+        imgBox.innerHTML = `<img src="${m.photo}" alt="${m.name}" class="w-full h-full object-cover">`;
     } else {
-        imgBox.innerHTML = `🌸`;
+        imgBox.innerHTML = `🧸`;
     }
     document.getElementById("detail-modal").classList.remove("hidden");
 }
@@ -178,16 +181,16 @@ function renderPublicPolicies(policies) {
     if (!container) return;
     container.innerHTML = "";
     if (policies.length === 0) {
-        container.innerHTML = "<p class='text-center text-xs text-gray-400 py-4'>✨ ยังไม่มีประกาศนโยบายในขณะนี้</p>";
+        container.innerHTML = "<p class='text-center text-xs sm:text-sm text-[#8e6e58] py-4 col-span-full'>✨ ยังไม่มีประกาศนโยบายในขณะนี้</p>";
         return;
     }
     policies.forEach(p => {
         const card = document.createElement("div");
-        card.className = "bg-white p-5 rounded-2xl border border-purple-100 shadow-sm hover-bounce space-y-2";
+        card.className = "bg-white p-4 sm:p-5 rounded-2xl border border-[#e6ccb2] shadow-sm hover-bounce space-y-2";
         card.innerHTML = `
-            <span class="text-[10px] font-bold px-2.5 py-1 bg-purple-100 text-purple-600 rounded-full">✨ ${p.tag}</span>
-            <h3 class="text-sm md:text-base font-bold text-gray-800 mt-2">${p.title}</h3>
-            <p class="text-xs text-gray-500 leading-relaxed">${p.desc}</p>
+            <span class="inline-block text-xs font-bold px-2.5 py-1 bg-[#f5ebe0] text-[#7f5539] rounded-full border border-[#e0bfa2]">✨ ${p.tag}</span>
+            <h3 class="text-sm sm:text-base font-bold text-[#4a3525] mt-1">${p.title}</h3>
+            <p class="text-xs sm:text-sm text-[#6f4930] leading-relaxed">${p.desc}</p>
         `;
         container.appendChild(card);
     });
@@ -199,19 +202,19 @@ function renderAdminMembers(members) {
     container.innerHTML = "";
     members.forEach(m => {
         const item = document.createElement("div");
-        item.className = "bg-pink-50/50 p-3 rounded-2xl border border-pink-100 flex items-center justify-between text-xs";
-        const imgHTML = m.photo 
-            ? `<img src="${m.photo}" class="w-8 h-8 rounded-full object-cover border border-pink-300">`
-            : `<span class="w-8 h-8 rounded-full bg-white text-pink-500 flex items-center justify-center font-bold text-sm border border-pink-200">🌸</span>`;
+        item.className = "bg-[#faf3eb] p-3 rounded-2xl border border-[#e6ccb2] flex items-center justify-between gap-2 text-xs";
+        const imgHTML = m.photo
+            ? `<img src="${m.photo}" alt="${m.name}" class="w-9 h-9 rounded-full object-cover border border-[#c89f7c] shrink-0">`
+            : `<span class="w-9 h-9 rounded-full bg-white text-[#7f5539] flex items-center justify-center font-bold text-sm border border-[#e0bfa2] shrink-0">🧸</span>`;
         item.innerHTML = `
-            <div class="flex items-center gap-2.5 overflow-hidden">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
                 ${imgHTML}
-                <div class="truncate">
-                    <p class="font-bold text-gray-800 truncate">${m.name} (${m.nickname})</p>
-                    <p class="text-[10px] text-pink-500 truncate">${m.role}</p>
+                <div class="min-w-0 flex-1">
+                    <p class="font-bold text-[#4a3525] truncate">${m.name}${m.nickname ? ` (${m.nickname})` : ''}</p>
+                    <p class="text-xs text-[#8e6e58] truncate">${m.role}</p>
                 </div>
             </div>
-            <button data-id="${m.firebaseId}" class="btn-delete-member px-2.5 py-1 bg-red-100 text-red-500 rounded-full font-bold hover:bg-red-200 transition text-[11px] flex-shrink-0">
+            <button data-id="${m.firebaseId}" class="btn-delete-member min-h-[34px] px-3 py-1 bg-red-100 text-red-700 rounded-full font-bold hover:bg-red-200 transition text-xs shrink-0">
                 🗑️ ลบ
             </button>
         `;
@@ -229,13 +232,13 @@ function renderAdminPolicies(policies) {
     container.innerHTML = "";
     policies.forEach(p => {
         const item = document.createElement("div");
-        item.className = "bg-purple-50/50 p-3 rounded-2xl border border-purple-100 flex items-center justify-between text-xs";
+        item.className = "bg-[#f5ebe0]/80 p-3 rounded-2xl border border-[#e0bfa2] flex items-center justify-between gap-2 text-xs";
         item.innerHTML = `
-            <div class="truncate">
-                <p class="font-bold text-gray-800 truncate">${p.title}</p>
-                <p class="text-[10px] text-purple-500 font-bold">[${p.tag}]</p>
+            <div class="min-w-0 flex-1">
+                <p class="font-bold text-[#4a3525] truncate">${p.title}</p>
+                <p class="text-xs text-[#7f5539] font-bold">[${p.tag}]</p>
             </div>
-            <button data-id="${p.firebaseId}" class="btn-delete-policy px-2.5 py-1 bg-red-100 text-red-500 rounded-full font-bold hover:bg-red-200 transition text-[11px] flex-shrink-0">
+            <button data-id="${p.firebaseId}" class="btn-delete-policy min-h-[34px] px-3 py-1 bg-red-100 text-red-700 rounded-full font-bold hover:bg-red-200 transition text-xs shrink-0">
                 🗑️ ลบ
             </button>
         `;
@@ -255,7 +258,7 @@ function handleAddMember(e) {
     const role = document.getElementById("m-role").value;
     const quote = document.getElementById("m-quote").value;
     const fileInput = document.getElementById("m-photo");
-    
+
     const sendToFirebase = (photoData) => {
         const membersRef = ref(db, "members");
         const newMemberRef = push(membersRef);
@@ -280,7 +283,7 @@ function handleAddPolicy(e) {
     const title = document.getElementById("p-title").value;
     const tag = document.getElementById("p-tag").value;
     const desc = document.getElementById("p-desc").value;
-    
+
     const policiesRef = ref(db, "policies");
     const newPolicyRef = push(policiesRef);
     set(newPolicyRef, { title, tag, desc, createdAt: Date.now() })

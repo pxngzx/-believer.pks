@@ -2,172 +2,184 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f6efe6">
     <title>BELIEVER | Phukhieo</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="min-h-screen">
+<body class="min-h-dvh">
 
     <div class="falling-container" id="falling-container"></div>
 
-    <header class="w-full py-4 px-6 md:px-12 flex justify-between items-center bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b-2 border-pink-200 shadow-sm">
-        <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-pink-400 to-pink-300 text-white font-extrabold flex items-center justify-center border-2 border-white shadow-md text-base transform hover:rotate-6 transition overflow-hidden">
-                <img src="images.png" alt="Logo">
+    <header class="w-full py-3 px-4 sm:px-6 lg:px-12 bg-[#fffdf9]/92 backdrop-blur-md sticky top-0 z-40 border-b-2 border-[#e6ccb2] shadow-sm">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-2.5 cursor-pointer min-h-[44px]" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl animated-gradient text-white font-extrabold flex items-center justify-center border-2 border-white shadow-md text-base transform hover:rotate-6 transition overflow-hidden shrink-0">
+                    <img src="images.png" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerText='🥨';">
+                </div>
+                <div>
+                    <span class="font-bold text-base sm:text-xl text-[#7f5539] tracking-wide block leading-none">council</span>
+                    <span class="text-[11px] sm:text-xs font-bold text-[#8e6e58]">Phukhieo School 🥨</span>
+                </div>
             </div>
-            <div>
-                <span class="font-bold text-lg md:text-xl text-pink-600 tracking-wide block leading-none font-serif">council</span>
-                <span class="text-xs font-bold text-pink-400">Phukhieo School 🌸</span>
+
+            <nav class="hidden lg:flex gap-2 text-xs font-bold">
+                <a href="#home" class="px-3.5 py-2 rounded-full bg-[#faf3eb] hover:bg-[#7f5539] hover:text-white text-[#6f4930] border border-[#e0bfa2] transition shadow-sm">🏠 หน้าแรก</a>
+                <a href="#about" class="px-3.5 py-2 rounded-full bg-[#faf3eb] hover:bg-[#7f5539] hover:text-white text-[#6f4930] border border-[#e0bfa2] transition shadow-sm">✨ เกี่ยวกับเรา</a>
+                <a href="#members" class="px-3.5 py-2 rounded-full bg-[#faf3eb] hover:bg-[#7f5539] hover:text-white text-[#6f4930] border border-[#e0bfa2] transition shadow-sm">🧸 สมาชิกสภา</a>
+                <a href="#policies" class="px-3.5 py-2 rounded-full bg-[#faf3eb] hover:bg-[#7f5539] hover:text-white text-[#6f4930] border border-[#e0bfa2] transition shadow-sm">📌 นโยบาย</a>
+                <a href="#contact" class="px-3.5 py-2 rounded-full bg-[#faf3eb] hover:bg-[#7f5539] hover:text-white text-[#6f4930] border border-[#e0bfa2] transition shadow-sm">🍪 ติดต่อ</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="toggle-particles-btn" onclick="toggleFallingParticles()" class="min-h-[38px] px-3 sm:px-3.5 py-2 rounded-full bg-[#f5ebe0] hover:bg-[#e6ccb2] text-[#7f5539] font-bold text-xs shadow-sm transition flex items-center gap-1 hover-bounce shrink-0">
+                    <span id="particle-icon">✨</span> <span id="particle-text">ปิดเอฟเฟกต์</span>
+                </button>
+
+                <a href="login.html" class="min-h-[38px] px-3.5 sm:px-4 py-2 rounded-full animated-gradient text-white font-bold text-xs shadow-md flex items-center gap-1.5 hover-bounce shrink-0">
+                    🔒 แอดมิน
+                </a>
             </div>
         </div>
-        
-        <nav class="hidden md:flex gap-3 text-xs font-bold">
-            <a href="#home" class="px-4 py-2 rounded-full bg-pink-50 hover:bg-pink-500 hover:text-white text-pink-600 border border-pink-200 transition shadow-sm">🏠 หน้าแรก</a>
-            <a href="#about" class="px-4 py-2 rounded-full bg-pink-50 hover:bg-pink-500 hover:text-white text-pink-600 border border-pink-200 transition shadow-sm">✨ เกี่ยวกับเรา</a>
-            <a href="#members" class="px-4 py-2 rounded-full bg-pink-50 hover:bg-pink-500 hover:text-white text-pink-600 border border-pink-200 transition shadow-sm">👥 สมาชิกสภา</a>
-            <a href="#policies" class="px-4 py-2 rounded-full bg-pink-50 hover:bg-pink-500 hover:text-white text-pink-600 border border-pink-200 transition shadow-sm">📌 นโยบาย</a>
-            <a href="#contact" class="px-4 py-2 rounded-full bg-pink-50 hover:bg-pink-500 hover:text-white text-pink-600 border border-pink-200 transition shadow-sm">💌 ติดต่อ</a>
-        </nav>
 
-        <div class="flex items-center gap-2">
-            <!-- ปุ่มเปิด-ปิดเอฟเฟกต์อิโมจิร่วง -->
-            <button id="toggle-particles-btn" onclick="toggleFallingParticles()" class="px-3.5 py-2 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-600 font-bold text-xs shadow-sm transition flex items-center gap-1 hover-bounce">
-                <span id="particle-icon">✨</span> <span id="particle-text">ปิดเอฟเฟกต์</span>
-            </button>
-
-            <a href="login.html" class="px-4 py-2 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white font-bold text-xs shadow-md flex items-center gap-1.5 hover-bounce">
-                🔒 ระบบแอดมิน
-            </a>
+        <div class="flex lg:hidden gap-2 overflow-x-auto no-scrollbar pt-2.5 mt-1 border-t border-[#f0dcc8] text-xs font-bold">
+            <a href="#home" class="px-3 py-1.5 rounded-full bg-[#faf3eb] text-[#6f4930] border border-[#e0bfa2] whitespace-nowrap shrink-0">🏠 หน้าแรก</a>
+            <a href="#about" class="px-3 py-1.5 rounded-full bg-[#faf3eb] text-[#6f4930] border border-[#e0bfa2] whitespace-nowrap shrink-0">✨ เกี่ยวกับเรา</a>
+            <a href="#members" class="px-3 py-1.5 rounded-full bg-[#faf3eb] text-[#6f4930] border border-[#e0bfa2] whitespace-nowrap shrink-0">🧸 สมาชิกสภา</a>
+            <a href="#policies" class="px-3 py-1.5 rounded-full bg-[#faf3eb] text-[#6f4930] border border-[#e0bfa2] whitespace-nowrap shrink-0">📌 นโยบาย</a>
+            <a href="#contact" class="px-3 py-1.5 rounded-full bg-[#faf3eb] text-[#6f4930] border border-[#e0bfa2] whitespace-nowrap shrink-0">🍪 ติดต่อ</a>
         </div>
     </header>
 
-    <div class="max-w-5xl mx-auto px-4 py-8 space-y-12">
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8 sm:space-y-12 relative z-10">
 
-        <section id="home" class="cute-card washi-tape p-8 md:p-12 text-center relative overflow-hidden bg-gradient-to-b from-white/95 to-pink-50/80">
-            <span class="floating-sticker text-3xl absolute top-6 left-8 opacity-90 select-none">☁️</span>
-            <span class="floating-sticker text-3xl absolute bottom-6 right-8 opacity-90 select-none" style="animation-delay: 1.5s;">✨</span>
+        <section id="home" class="cute-card washi-tape p-6 sm:p-10 md:p-12 text-center relative overflow-hidden bg-gradient-to-b from-[#fffdf9]/95 to-[#faf3eb]/90">
+            <span class="floating-sticker text-2xl sm:text-3xl absolute top-4 left-4 sm:top-6 sm:left-8 opacity-90 select-none">🥨</span>
+            <span class="floating-sticker text-2xl sm:text-3xl absolute bottom-4 right-4 sm:bottom-6 sm:right-8 opacity-90 select-none" style="animation-delay: 1.5s;">✨</span>
 
-            <h1 class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-pink-400 to-purple-400 mb-2 drop-shadow-sm">
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#6f4930] via-[#8e6e58] to-[#b58963] mb-3 break-words leading-tight">
                 Believer Phukhieo
             </h1>
-            <p class="text-sm md:text-base font-semibold text-pink-500 mb-6">
+            <p class="text-xs sm:text-sm md:text-base font-semibold text-[#7f5539] mb-6 max-w-2xl mx-auto leading-relaxed">
                 เป็นเลิศวิชาการ ✳︎ เด่นด้านภูมิทัศน์ ✳︎ ถนัดศิลปะกีฬา ✳︎ ศรัทธาจากชุมชน ✳︎ เปี่ยมล้นคุณธรรม
             </p>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-                <div class="bg-white/90 p-4 rounded-2xl border-2 border-pink-100 shadow-sm text-center hover-bounce transform -rotate-1">
-                    <span class="text-3xl block mb-1">🏫</span>
-                    <span class="text-xs font-bold text-gray-700">โรงเรียนภูเขียว</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6">
+                <div class="bg-white/95 p-4 rounded-2xl border-2 border-[#e6ccb2] shadow-sm text-center hover-bounce">
+                    <span class="text-2xl sm:text-3xl block mb-1">🏫</span>
+                    <span class="text-xs sm:text-sm font-bold text-[#4a3525]">โรงเรียนภูเขียว</span>
                 </div>
-                <div class="bg-white/90 p-4 rounded-2xl border-2 border-pink-100 shadow-sm text-center hover-bounce transform rotate-1">
-                    <span class="text-3xl block mb-1">🌸</span>
-                    <span class="text-xs font-bold text-pink-600">Believer</span>
+                <div class="bg-white/95 p-4 rounded-2xl border-2 border-[#e6ccb2] shadow-sm text-center hover-bounce">
+                    <span class="text-2xl sm:text-3xl block mb-1">🧸</span>
+                    <span class="text-xs sm:text-sm font-bold text-[#7f5539]">Believer</span>
                 </div>
-                <div class="bg-white/90 p-4 rounded-2xl border-2 border-pink-100 shadow-sm text-center hover-bounce transform -rotate-1">
-                    <span class="text-3xl block mb-1">✨</span>
-                    <span class="text-xs font-bold text-purple-600">กิจกรรมน่ารัก</span>
+                <div class="bg-white/95 p-4 rounded-2xl border-2 border-[#e6ccb2] shadow-sm text-center hover-bounce">
+                    <span class="text-2xl sm:text-3xl block mb-1">✨</span>
+                    <span class="text-xs sm:text-sm font-bold text-[#8e6e58]">กิจกรรมน่ารัก</span>
                 </div>
-                <div class="bg-white/90 p-4 rounded-2xl border-2 border-pink-100 shadow-sm text-center hover-bounce transform rotate-1">
-                    <span class="text-3xl block mb-1">💖</span>
-                    <span class="text-xs font-bold text-pink-500">ความเท่าเทียม</span>
+                <div class="bg-white/95 p-4 rounded-2xl border-2 border-[#e6ccb2] shadow-sm text-center hover-bounce">
+                    <span class="text-2xl sm:text-3xl block mb-1">🍪</span>
+                    <span class="text-xs sm:text-sm font-bold text-[#7f5539]">ความเท่าเทียม</span>
                 </div>
             </div>
         </section>
 
-        <section id="about" class="grid md:grid-cols-2 gap-6 items-center">
-            <div class="cute-card washi-tape p-6 md:p-8 space-y-4 hover-bounce transform -rotate-1">
-                <div class="flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-full bg-pink-100 text-pink-500 flex items-center justify-center font-bold text-xl">🌸</span>
-                    <h3 class="text-xl font-bold text-pink-600">เกี่ยวกับสภานักเรียน</h3>
+        <section id="about" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <div class="cute-card washi-tape p-6 sm:p-8 space-y-4 hover-bounce flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-full bg-[#f5ebe0] text-[#7f5539] flex items-center justify-center font-bold text-xl border border-[#e0bfa2] shrink-0">🥨</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-[#7f5539]">เกี่ยวกับสภานักเรียน</h3>
+                    </div>
+                    <p class="text-sm text-[#4a3525] leading-relaxed">
+                        สโลเเกนคนโหด ๆ
+                    </p>
                 </div>
-                <p class="text-xs md:text-sm text-gray-600 leading-relaxed">
-                    สโลเเกนคนโหด ๆ
-                </p>
-                <div class="pt-2 flex gap-2">
-                    <span class="px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-xs font-bold">✨ คนที่น่ารักที่สุด</span>
-                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-bold">💗 สไตล์คนคูล ๆ</span>
+                <div class="pt-2 flex gap-2 flex-wrap">
+                    <span class="px-3 py-1 bg-[#f5ebe0] text-[#7f5539] rounded-full text-xs font-bold border border-[#e0bfa2]">✨ คนที่น่ารักที่สุด</span>
+                    <span class="px-3 py-1 bg-[#faedcd] text-[#7f5539] rounded-full text-xs font-bold border border-[#e0bfa2]">🧸 สไตล์คนคูล ๆ</span>
                 </div>
             </div>
 
-            <div class="cute-card washi-tape p-6 md:p-8 bg-gradient-to-tr from-pink-100/60 to-purple-100/60 space-y-4 hover-bounce transform rotate-1">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-pink-500 bg-white px-3 py-1 rounded-full border border-pink-200">📌 Goal & Target</span>
-                    <span class="text-2xl">🍑</span>
+            <div class="cute-card washi-tape p-6 sm:p-8 bg-gradient-to-tr from-[#f5ebe0]/80 to-[#faedcd]/80 space-y-4 hover-bounce flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-[#7f5539] bg-white px-3 py-1 rounded-full border border-[#e0bfa2]">📌 Goal & Target</span>
+                        <span class="text-2xl">🥐</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#4a3525]">เป้าหมายของพรรคเรา</h4>
+                    <p class="text-sm text-[#4a3525] leading-relaxed italic">
+                        รอใส่จ้า
+                    </p>
                 </div>
-                <h4 class="text-lg font-bold text-gray-800">เป้าหมายของพรรคเรา</h4>
-                <p class="text-xs md:text-sm text-gray-600 leading-relaxed italic">
-                    รอใส่จ้า
-                </p>
-                <p class="text-xs text-pink-500 font-bold text-right">— BELIEVER COUNCIL</p>
+                <p class="text-xs text-[#7f5539] font-bold text-right pt-2">— BELIEVER COUNCIL</p>
             </div>
         </section>
 
-        <section id="members" class="cute-card washi-tape p-6 md:p-8 space-y-6">
+        <section id="members" class="cute-card washi-tape p-5 sm:p-8 space-y-6">
             <div class="text-center">
-                <span class="px-4 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold border border-pink-200">Phukhieo Team 🌸</span>
-                <h2 class="text-2xl md:text-3xl font-extrabold text-gray-800 mt-2">สมาชิกสภานักเรียน</h2>
-                <p class="text-xs text-pink-400 mt-1">กดที่การ์ดเพื่อดูคำคมสภาพรรคนี้</p>
+                <span class="px-4 py-1 rounded-full bg-[#f5ebe0] text-[#7f5539] text-xs font-bold border border-[#e0bfa2]">Phukhieo Team 🧸</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-[#4a3525] mt-2">สมาชิกสภานักเรียน</h2>
+                <p class="text-xs sm:text-sm text-[#8e6e58] mt-1">กดที่การ์ดเพื่อดูคำคมสภาพรรคนี้</p>
             </div>
 
-            <div id="members-container" class="space-y-6">
-            </div>
+            <div id="members-container" class="space-y-6"></div>
         </section>
 
-        <section id="policies" class="cute-card washi-tape p-6 md:p-8 space-y-6">
+        <section id="policies" class="cute-card washi-tape p-5 sm:p-8 space-y-6">
             <div class="text-center">
-                <span class="px-4 py-1 rounded-full bg-purple-100 text-purple-600 text-xs font-bold border border-purple-200">Our Policies ⭐</span>
-                <h2 class="text-2xl md:text-3xl font-extrabold text-gray-800 mt-2">นโยบายพัฒนาโรงเรียน</h2>
-                <p class="text-xs text-purple-400 mt-1">นโยบาย บายนโยม</p>
+                <span class="px-4 py-1 rounded-full bg-[#faedcd] text-[#7f5539] text-xs font-bold border border-[#e0bfa2]">Our Policies ✨</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-[#4a3525] mt-2">นโยบายพัฒนาโรงเรียน</h2>
+                <p class="text-xs sm:text-sm text-[#8e6e58] mt-1">นโยบาย บายนโยม</p>
             </div>
 
-            <div id="policies-container" class="grid md:grid-cols-2 gap-4">
-            </div>
+            <div id="policies-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
-        <section id="contact" class="grid md:grid-cols-2 gap-6">
+        <section id="contact" class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="cute-card washi-tape p-6 space-y-3 hover-bounce">
-                <h3 class="text-lg font-bold text-pink-600 flex items-center gap-2"><span>💌</span> ติดต่อสภานักเรียน</h3>
-                <p class="text-xs text-gray-600">ติดต่อข้อเสนอเเนะต่าง ๆ สามารถติดต่อได้ที่ช่องทางนี้</p>
-                <div class="bg-pink-50 p-3 rounded-xl border border-pink-100 text-xs text-pink-700 font-bold">
-                    Instagram: <a href="https://instagram.com/cxllme.ax" target="_blank" class="underline hover:text-pink-500">@cxllme.ax</a> 💖
+                <h3 class="text-lg font-bold text-[#7f5539] flex items-center gap-2"><span>🍪</span> ติดต่อสภานักเรียน</h3>
+                <p class="text-xs sm:text-sm text-[#4a3525] leading-relaxed">ติดต่อข้อเสนอเเนะต่าง ๆ สามารถติดต่อได้ที่ช่องทางนี้</p>
+                <div class="bg-[#faf3eb] p-3.5 rounded-xl border border-[#e0bfa2] text-xs sm:text-sm text-[#7f5539] font-bold">
+                    Instagram: <a href="https://instagram.com/cxllme.ax" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#a07761]">@cxllme.ax</a> 🤎
                 </div>
             </div>
 
-            <div class="cute-card washi-tape p-6 flex flex-col items-center justify-center text-center space-y-2 bg-gradient-to-r from-pink-50 to-purple-50 hover-bounce">
-                <span class="text-4xl">believer</span>
-                <h4 class="font-bold text-pink-600 text-sm">โรงเรียนภูเขียว สพม.ชัยภูมิ</h4>
-                <p class="text-xs text-gray-500">Phukhieo Student Council</p>
+            <div class="cute-card washi-tape p-6 flex flex-col items-center justify-center text-center space-y-2 bg-gradient-to-r from-[#faf3eb] to-[#faedcd] hover-bounce">
+                <span class="text-3xl sm:text-4xl font-extrabold text-[#7f5539]">believer</span>
+                <h4 class="font-bold text-[#4a3525] text-sm">โรงเรียนภูเขียว สพม.ชัยภูมิ</h4>
+                <p class="text-xs text-[#8e6e58]">Phukhieo Student Council</p>
             </div>
         </section>
 
-        <footer class="bg-white/90 rounded-2xl py-4 px-6 text-center text-xs text-pink-500 border-2 border-pink-100 shadow-sm font-bold flex justify-center items-center">
-            <div>Made with love | Instagram : <a href="https://instagram.com/cxllme.ax" target="_blank" class="underline hover:text-pink-500">@cxllme.ax</a></div>
+        <footer class="bg-[#fffdf9]/95 rounded-2xl py-4 px-5 text-center text-xs text-[#7f5539] border-2 border-[#e6ccb2] shadow-sm font-bold">
+            Made with love | Instagram : <a href="https://instagram.com/cxllme.ax" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#a07761]">@cxllme.ax</a>
         </footer>
 
-    </div>
+    </main>
 
-    <div id="detail-modal" class="fixed inset-0 bg-black/30 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl border-4 border-pink-200 text-center relative">
-            <button onclick="closeModal('detail-modal')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-pink-100 text-pink-600 font-bold hover:bg-pink-200 transition">✕</button>
-            
-            <div id="detail-img-box" class="w-24 h-24 mx-auto rounded-full bg-pink-100 border-4 border-pink-200 shadow-md mb-3 mt-2 overflow-hidden flex items-center justify-center text-4xl blob-avatar">
-                🌸
+    <div id="detail-modal" class="fixed inset-0 bg-black/35 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="bg-[#fffdf9] rounded-3xl p-6 w-full max-w-sm max-h-[90dvh] overflow-y-auto shadow-2xl border-4 border-[#e0bfa2] text-center relative my-auto">
+            <button onclick="closeModal('detail-modal')" aria-label="ปิดหน้าต่าง" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#f5ebe0] text-[#7f5539] font-bold hover:bg-[#e6ccb2] transition flex items-center justify-center">✕</button>
+
+            <div id="detail-img-box" class="w-24 h-24 mx-auto rounded-full bg-[#f5ebe0] border-4 border-[#e0bfa2] shadow-md mb-3 mt-1 overflow-hidden flex items-center justify-center text-4xl blob-avatar">
+                🧸
             </div>
 
-            <span id="detail-category" class="px-3 py-1 bg-pink-100 text-pink-600 rounded-full text-[11px] font-bold"></span>
-            
-            <h3 id="detail-name" class="text-xl font-extrabold text-gray-800 mt-2"></h3>
-            <p id="detail-nickname" class="text-xs font-bold text-pink-400 mt-0.5"></p>
-            <p id="detail-role" class="text-xs font-semibold text-purple-600 mt-1"></p>
+            <span id="detail-category" class="px-3 py-1 bg-[#f5ebe0] text-[#7f5539] rounded-full text-xs font-bold border border-[#e0bfa2]"></span>
 
-            <div class="bg-pink-50 p-4 rounded-2xl mt-4 border border-pink-100 text-left space-y-1">
-                <p class="text-[11px] font-bold text-pink-500">💬 คำคมประจำใจ : </p>
-                <p id="detail-quote" class="text-xs italic text-gray-600 leading-relaxed font-serif"></p>
+            <h3 id="detail-name" class="text-lg sm:text-xl font-extrabold text-[#4a3525] mt-2"></h3>
+            <p id="detail-nickname" class="text-xs font-bold text-[#8e6e58] mt-0.5"></p>
+            <p id="detail-role" class="text-xs font-semibold text-[#7f5539] mt-1"></p>
+
+            <div class="bg-[#faf3eb] p-4 rounded-2xl mt-4 border border-[#e0bfa2] text-left space-y-1">
+                <p class="text-xs font-bold text-[#7f5539]">💬 คำคมประจำใจ :</p>
+                <p id="detail-quote" class="text-xs sm:text-sm italic text-[#4a3525] leading-relaxed"></p>
             </div>
 
             <div class="mt-5">
-                <button onclick="closeModal('detail-modal')" class="px-6 py-2 bg-pink-400 hover:bg-pink-500 text-white text-xs font-bold rounded-full shadow-md transition">ปิดหน้าต่าง</button>
+                <button onclick="closeModal('detail-modal')" class="min-h-[40px] px-6 py-2 animated-gradient text-white text-xs font-bold rounded-full shadow-md transition">ปิดหน้าต่าง</button>
             </div>
         </div>
     </div>
