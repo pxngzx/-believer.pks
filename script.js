@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getDatabase, ref, onValue, set, push, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCQiR7lr90GyANP9y_raerQrP79YRrEvrs",
@@ -14,9 +15,30 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+const auth = getAuth(app);
+
+const ALLOWED_ADMIN_EMAIL = "beliveparty27@gmail.com";
 
 const particleItems = ["✨", "🥨", "🧸", "🍪"];
 let particleInterval = null;
+
+function formatInstagram(igRaw) {
+    if (!igRaw || !igRaw.trim()) return null;
+    const trimmed = igRaw.trim();
+    if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+        const cleanHandle = trimmed.replace(/\/+$/, "").split("/").pop().split("?")[0];
+        return {
+            handle: cleanHandle ? `@${cleanHandle.replace(/^@/, "")}` : "Instagram",
+            url: trimmed
+        };
+    }
+    const handle = trimmed.replace(/^@/, "").replace(/^instagram\.com\//i, "").trim();
+    if (!handle) return null;
+    return {
+        handle: `@${handle}`,
+        url: `https://instagram.com/${handle}`
+    };
+}
 
 function createFallingParticles() {
     const container = document.getElementById("falling-container");
@@ -146,11 +168,14 @@ function renderPublicMembers(members) {
             const imgHTML = m.photo
                 ? `<img src="${m.photo}" alt="${m.name}" class="w-12 h-12 object-cover border-2 border-[#c89f7c] shadow-sm shrink-0 blob-avatar">`
                 : `<div class="w-12 h-12 bg-[#f5ebe0] text-[#7f5539] font-bold flex items-center justify-center text-xl shrink-0 border border-[#e0bfa2] blob-avatar">🧸</div>`;
+            const igInfo = formatInstagram(m.ig);
+            const igHTML = igInfo ? `<p class="text-[11px] text-[#7f5539] font-bold mt-0.5 truncate">IG: ${igInfo.handle}</p>` : '';
             card.innerHTML = `
                 ${imgHTML}
                 <div class="min-w-0 flex-1">
                     <h4 class="font-bold text-[#4a3525] text-xs sm:text-sm truncate">${m.name} ${m.nickname ? `(${m.nickname})` : ''}</h4>
                     <p class="text-xs text-[#8e6e58] font-semibold mt-0.5 truncate">🍪 ${m.role}</p>
+                    ${igHTML}
                 </div>
             `;
             grid.appendChild(card);
@@ -167,6 +192,17 @@ function showMemberDetail(m) {
     document.getElementById("detail-category").innerText = m.category;
     document.getElementById("detail-role").innerText = `🍪 ตำแหน่ง: ${m.role}`;
     document.getElementById("detail-quote").innerText = m.quote ? `"${m.quote}"` : '"ไม่มีคำคมระบุไว้"';
+
+    const igBox = document.getElementById("detail-ig");
+    if (igBox) {
+        const igInfo = formatInstagram(m.ig);
+        if (igInfo) {
+            igBox.innerHTML = `<a href="${igInfo.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#faf3eb] hover:bg-[#f5ebe0] text-[#7f5539] font-bold text-xs border border-[#e0bfa2] transition">📷 ${igInfo.handle}</a>`;
+        } else {
+            igBox.innerHTML = "";
+        }
+    }
+
     const imgBox = document.getElementById("detail-img-box");
     if (m.photo) {
         imgBox.innerHTML = `<img src="${m.photo}" alt="${m.name}" class="w-full h-full object-cover">`;
@@ -206,12 +242,14 @@ function renderAdminMembers(members) {
         const imgHTML = m.photo
             ? `<img src="${m.photo}" alt="${m.name}" class="w-9 h-9 rounded-full object-cover border border-[#c89f7c] shrink-0">`
             : `<span class="w-9 h-9 rounded-full bg-white text-[#7f5539] flex items-center justify-center font-bold text-sm border border-[#e0bfa2] shrink-0">🧸</span>`;
+        const igInfo = formatInstagram(m.ig);
+        const igText = igInfo ? ` · IG: ${igInfo.handle}` : "";
         item.innerHTML = `
             <div class="flex items-center gap-2.5 min-w-0 flex-1">
                 ${imgHTML}
                 <div class="min-w-0 flex-1">
                     <p class="font-bold text-[#4a3525] truncate">${m.name}${m.nickname ? ` (${m.nickname})` : ''}</p>
-                    <p class="text-xs text-[#8e6e58] truncate">${m.role}</p>
+                    <p class="text-xs text-[#8e6e58] truncate">${m.role}${igText}</p>
                 </div>
             </div>
             <button data-id="${m.firebaseId}" class="btn-delete-member min-h-[34px] px-3 py-1 bg-red-100 text-red-700 rounded-full font-bold hover:bg-red-200 transition text-xs shrink-0">
@@ -256,13 +294,14 @@ function handleAddMember(e) {
     const nickname = document.getElementById("m-nickname").value;
     const category = document.getElementById("m-category").value;
     const role = document.getElementById("m-role").value;
+    const ig = document.getElementById("m-ig") ? document.getElementById("m-ig").value.trim() : "";
     const quote = document.getElementById("m-quote").value;
     const fileInput = document.getElementById("m-photo");
 
     const sendToFirebase = (photoData) => {
         const membersRef = ref(db, "members");
         const newMemberRef = push(membersRef);
-        set(newMemberRef, { name, nickname, category, role, quote, photo: photoData, createdAt: Date.now() })
+        set(newMemberRef, { name, nickname, category, role, ig, quote, photo: photoData, createdAt: Date.now() })
         .then(() => {
             e.target.reset();
             closeModal("member-modal");
@@ -309,20 +348,34 @@ function deletePolicy(firebaseId) {
 
 function handlePasscodeLogin(e) {
     e.preventDefault();
-    const passcode = document.getElementById("passcode").value;
+    const email = document.getElementById("admin-email").value.trim().toLowerCase();
+    const password = document.getElementById("passcode").value;
     const errorMsg = document.getElementById("error-msg");
-    if (passcode === "PKadmin_123") {
-        localStorage.setItem("isAdminLoggedIn", "true");
-        window.location.href = "admin.html";
-    } else {
-        errorMsg.innerText = "รหัสผ่านไม่ถูกต้องน้า";
+
+    if (email !== ALLOWED_ADMIN_EMAIL) {
+        errorMsg.innerText = "อีเมลนี้ไม่มีสิทธิ์เข้าใช้งานแอดมินน้า";
         errorMsg.classList.remove("hidden");
+        return;
     }
+
+    errorMsg.classList.add("hidden");
+
+    signInWithEmailAndPassword(auth, email, password)
+        .then(() => {
+            localStorage.setItem("isAdminLoggedIn", "true");
+            window.location.href = "admin.html";
+        })
+        .catch(() => {
+            errorMsg.innerText = "อีเมลหรือรหัสผ่านไม่ถูกต้องน้า";
+            errorMsg.classList.remove("hidden");
+        });
 }
 
 function handleLogout() {
-    localStorage.removeItem("isAdminLoggedIn");
-    window.location.href = "login.html";
+    signOut(auth).finally(() => {
+        localStorage.removeItem("isAdminLoggedIn");
+        window.location.href = "login.html";
+    });
 }
 
 function openAddMemberModal() { document.getElementById("member-modal").classList.remove("hidden"); }
@@ -333,6 +386,16 @@ document.addEventListener("DOMContentLoaded", () => {
     createFallingParticles();
     listenToMembers();
     listenToPolicies();
+
+    const isAdminPage = document.getElementById("admin-members-list") !== null;
+    if (isAdminPage) {
+        onAuthStateChanged(auth, (user) => {
+            if (!user || user.email !== ALLOWED_ADMIN_EMAIL) {
+                localStorage.removeItem("isAdminLoggedIn");
+                window.location.href = "login.html";
+            }
+        });
+    }
 
     window.openAddMemberModal = openAddMemberModal;
     window.openAddPolicyModal = openAddPolicyModal;
